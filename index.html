@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafarSutra - Travel Management</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">✦ SafarSutra</div>
+        <div class="nav-links">
+            <a href="#explore">Explore</a>
+            <a href="#bookings">Bookings</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Your next story starts somewhere.</h1>
+        </div>
+
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search destination">
+
+            <input type="date" id="searchDate">
+
+            <select id="searchTravelers">
+                <option value="1">1 Traveler</option>
+                <option value="2" selected>2 Travelers</option>
+                <option value="3">3 Travelers</option>
+                <option value="4">4 Travelers</option>
+                <option value="5">5 Travelers</option>
+            </select>
+
+            <button id="searchBtn">Search</button>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section class="packages-section" id="explore">
+        <div class="section-heading">
+            <div>
+                <p class="small-heading">EXPLORE PLACES</p>
+                <h2>Popular Packages</h2>
+            </div>
+        </div>
+
+        <div class="filters">
+            <button class="filter-btn active" data-category="All">All</button>
+            <button class="filter-btn" data-category="Culture">Culture</button>
+            <button class="filter-btn" data-category="Mountains">Mountains</button>
+            <button class="filter-btn" data-category="Coastal">Coastal</button>
+        </div>
+
+        <div class="package-grid" id="packageGrid"></div>
+    </section>
+
+    <!-- Booking Dashboard -->
+    <section class="booking-section" id="bookings">
+        <div class="section-heading">
+            <div>
+                <p class="small-heading">MANAGE YOUR BOOKINGS</p>
+                <h2>Booking Overview</h2>
+            </div>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="summary-grid">
+            <div class="summary-card">
+                <p>Total Bookings</p>
+                <h3 id="totalBookings">0</h3>
+            </div>
+
+            <div class="summary-card">
+                <p>Confirmed</p>
+                <h3 id="confirmedBookings">0</h3>
+            </div>
+
+            <div class="summary-card">
+                <p>Total Booking Value</p>
+                <h3 id="totalValue">₹0</h3>
+            </div>
+        </div>
+
+        <!-- Booking Table -->
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Booking ID</th>
+                        <th>Guest</th>
+                        <th>Package</th>
+                        <th>Travel Date</th>
+                        <th>Guests</th>
+                        <th>Total Fare</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="bookingTable"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <h3>SafarSutra</h3>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div class="modal" id="bookingModal">
+        <div class="modal-content">
+            <button class="close-btn" id="closeModal">&times;</button>
+
+            <h2>Book Your Journey</h2>
+
+            <form id="bookingForm">
+                <label for="guestName">Guest Name</label>
+                <input type="text" id="guestName" required placeholder="Enter your name">
+
+                <label for="packageSelect">Select Package</label>
+                <select id="packageSelect" required></select>
+
+                <label for="travelDate">Travel Date</label>
+                <input type="date" id="travelDate" required>
+
+                <label for="travelCount">Number of Travelers</label>
+                <select id="travelCount">
+                    <option value="1">1</option>
+                    <option value="2" selected>2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                </select>
+
+                <div class="fare-box">
+                    <p>Estimated Total Fare</p>
+                    <h3 id="farePreview">₹0</h3>
+                </div>
+
+                <button type="submit" class="confirm-btn">
+                    Confirm Booking
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
